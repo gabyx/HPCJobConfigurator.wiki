@@ -1,5 +1,4 @@
-# Job Configurator for Cluster Computing
-## Python module to generate highly configurable user-defined jobs on a high-performance cluster
+# Python module to generate highly configurable user-defined jobs on a high-performance cluster
 
 If you are doing high performance computing on a linux cluster and are bored from dealing with tons of configurations files for maintaining a parallel job configuration.
 This python module has been developed during research for granular rigid body dynamics where complex and huge parallel MPI jobs needed to be configured in an uniform an reproducible way by using one single main config file for the [jobs](http://http://gabyx.github.io/GRSFramework/#videos). That included parallel tasks such as 3d rendering, general rigid body simulations, data analysis and image correlation on the HPC Euler and Brutus at ETH Zürich.
@@ -7,7 +6,7 @@ This python module has been developed during research for granular rigid body dy
 The absolute main advantage of this configurator is the ability to configure and test the job locally on your preferred workstation. The job can be fully launched locally and tested until everything is in place and works as expected. Then, the job can be configured on a remote cluster and submitted to the batch system where it should complete successfully as well. (75% of the time :-)
 
 This module is best described with an example:
-## General Workflow
+# General Workflow
 The user sets up a job configuration folder ``myJob`` consiting of two files ``Launch.ini`` and ``JobConfig.ini``.
 
   - **The ``Launch.ini``** is a config file for all command line arguments to the configurator script ``configureJob.py``. It is not so important but handy.
@@ -16,7 +15,7 @@ The user sets up a job configuration folder ``myJob`` consiting of two files ``L
 By using the ``configureJob.py`` script, the user configures the job (or a sequence of jobs) and the configuration files are written commonly to a job specific configuration folder
 ``myJob/Launch_myJob.0/`` (or ``myJob/Launch_myJob.0/``,``myJob/Launch_myJob.1/``,... for a sequence of job configurations). What configuration files are written is dependent on the used type of job generator. The job generator is specified in the ``Launch.ini``.  **The job generator is a python class which is loaded and executed.**
 
-### The JobGeneratatorMPI
+## The JobGeneratatorMPI
 The main job generator for HPC tasks is the ``JobGeneratorMPI`` which generates a general launchable MPI task which consists of the following main Bash files executed in the main execution file [``launch.sh``](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/HPCJobConfigurator/jobGenerators/jobGeneratorMPI/templates/launch.sh) :
 
   - **[``start.sh``](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/HPCJobConfigurator/jobGenerators/jobGeneratorMPI/templates/start.sh)** : The start script which makes a global output folder (for example on a parallel filesystem) and sends an email to the user to inform him that the job has been started
@@ -66,8 +65,8 @@ The [simple](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/examp
     └── Input2.txt
 ```
 
-## Examples
-### Simple Example
+# Examples
+## Simple Example
 The [simple](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/example/simple/) example job can be configured by
 ```
 cd examples/simple
@@ -139,21 +138,20 @@ If you look at the output folder ``examples/simple/cluster/Launch_MyDataVisualiz
 
 Of course this is only a simple example. A more difficult example is provided by a an Image Correlation Task where each MPI process executes a tool pipeline consisting of some image processing and afterwards some image correlation, this job is explained in the following to give the user more insight how this tool works and how it can be extendet.
 
-### Parallel Image Coorelation Job
+## Parallel Image Coorelation Job
 to be continued
 
-## Docuementation ToDo
-### JobGeneratorMPI
+# Stuff to Document
 
-  Important stuff to be documented:
+## JobGeneratorMPI
+Important stuff to be documented:
   - Always favor absolute paths instead of relative paths! Its better for debugging and safer (considering file removal)
 
   - `${Job:localDir}` might only become a valid absolute path if fully expanded by Bash on a cluster (might contain Job specific variable such as $TMPDIR which are not clear at configuration time)
     ${Job:localDir}
     therefore do not store this value in configuration files which are not Bash scripts! If you need the expanded value of  ${Job:localDir} hand it to your executable and deal with it.
 
-
-## Dependencies
+# Dependencies
   - python 3
   - lxml
   - glob2
