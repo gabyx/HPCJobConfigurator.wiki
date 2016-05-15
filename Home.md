@@ -59,7 +59,7 @@ The [simple](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/examp
 ├── data
 │   └── DataVisSettings.json     # some data to be used to configure the tempaltes
 ├── scripts
-│   └── simpleExeConfigurator.py # the configurator
+│   └── simpleExeConfigurator.py # the job configurator (specified in Launch.ini)
 └── templates                    # two template files which are configured
     ├── Input1.xml
     └── Input2.txt
