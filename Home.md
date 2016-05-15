@@ -110,7 +110,8 @@ myOtherFancyTemplate2   = { "inputFile" : "${General:jobDir}/templates/input2.tx
                                 "moduleName" : "dictionaryAdjuster" ,
                                 "className" : "DictionaryAdjuster"
                             },
-                            "settings" : {"additionalFiles" : [{"path":"${General:jobDir}/data/DataVisSettings.json" , "parentName":"gaga2"}] }
+                            "settings" : {
+                              "additionalFiles" : [{"path":"${General:jobDir}/data/DataVisSettings.json" , "parentName":"gaga2"}] }
                           }
 
 [TemplatesOut]
