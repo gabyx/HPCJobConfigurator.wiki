@@ -22,7 +22,7 @@ The main job generator for HPC tasks is the ``JobGeneratorMPI`` which generates 
   - **[``preProcess.sh``](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/HPCJobConfigurator/jobGenerators/jobGeneratorMPI/templates/preProcess.sh)** The pre-process script is executed for each node on the cluser (by using ``mpirun`` in ``launch.sh``). This pre-process is responsible to setup node specific scratch folders and other stuff, such as copying files to the node locally etc.
   - **[``process.sh``](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/HPCJobConfigurator/jobGenerators/jobGeneratorMPI/templates/process.sh)** The main process which is executed for each process on the HPC (by using ``mpirun`` in ``launch.sh``)
   - **[``postProcess.sh``](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/HPCJobConfigurator/jobGenerators/jobGeneratorMPI/templates/postProcess.sh)** The post-process which does file copies and clean up stuff and runs once for each single node (by using ``mpirun`` in ``launch.sh``).
-  - **[end.sh](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/jobGenerators/jobGeneratorMPI/templates/end.sh)** The overall final process which at the end send the user an email that the job has finished.
+  - **[``end.sh``](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/jobGenerators/jobGeneratorMPI/templates/end.sh)** The overall final process which at the end send the user an email that the job has finished.
 
 All these files can be adapted to the user needs.
 The procedure of [``launch.sh``](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/HPCJobConfigurator/jobGenerators/jobGeneratorMPI/templates/launch.sh) and the task of these 5 scripts is best explained by the following few [slides](https://rawgit.com/gabyx/HPCJobConfigurator/gh-pages/files/HPCJobConfigurationWorkflow.pdf):
@@ -53,7 +53,7 @@ exit 0
 All ``${section:option}`` strings (template strings) are replaced by the specified values in ``Launch.ini`` and especially ``JobConfig.ini``.
 
 The [simple](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/example/simple/) example job which has the following folder structure
-```
+```python
 ├── JobConfig.ini                # Job configuration .ini file
 ├── Launch.ini                   # configureJob.py .ini file
 ├── data
