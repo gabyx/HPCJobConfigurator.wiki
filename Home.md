@@ -17,15 +17,21 @@ By using the ``configureJob.py`` script, the user configures the job (or a seque
 ``myJob/Launch_myJob.0/`` (or ``myJob/Launch_myJob.0/``,``myJob/Launch_myJob.1/``,... for a sequence of job configurations). What configuration files are written is dependent on the used type of job generator. The job generator is specified in the ``Launch.ini``.  **The job generator is a python class which is loaded and executed.**
 
 ### The JobGeneratatorMPI
-The main job generator for HPC tasks is the ``JobGeneratorMPI`` which generates a general launchable MPI task which consists of the following main Bash files executed in the main execution file ``launch.sh`` :
+The main job generator for HPC tasks is the ``JobGeneratorMPI`` which generates a general launchable MPI task which consists of the following main Bash files executed in the main execution file [``launch.sh``](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/HPCJobConfigurator/jobGenerators/jobGeneratorMPI/templates/launch.sh) :
 
-  - **[start.sh](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/HPCJobConfigurator/jobGenerators/jobGeneratorMPI/templates/start.sh)** : The start script which makes a global output folder (for example on a parallel filesystem) and sends an email to the user to inform him that the job has been started
-  - **[preProcess.sh](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/HPCJobConfigurator/jobGenerators/jobGeneratorMPI/templates/preProcess.sh)** The pre-process script is executed for each node on the cluser (by using ``mpirun`` in ``launch.sh``). This pre-process is responsible to setup node specific scratch folders and other stuff, such as copying files to the node locally etc.
-  - **[process.sh](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/HPCJobConfigurator/jobGenerators/jobGeneratorMPI/templates/process.sh)** The main process which is executed for each process on the HPC (by using ``mpirun`` in ``launch.sh``)
-  - **[postProcess.sh](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/HPCJobConfigurator/jobGenerators/jobGeneratorMPI/templates/postProcess.sh)** The post-process which does file copies and clean up stuff and runs once for each single node (by using ``mpirun`` in ``launch.sh``).
+  - **[``start.sh``](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/HPCJobConfigurator/jobGenerators/jobGeneratorMPI/templates/start.sh)** : The start script which makes a global output folder (for example on a parallel filesystem) and sends an email to the user to inform him that the job has been started
+  - **[``preProcess.sh``](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/HPCJobConfigurator/jobGenerators/jobGeneratorMPI/templates/preProcess.sh)** The pre-process script is executed for each node on the cluser (by using ``mpirun`` in ``launch.sh``). This pre-process is responsible to setup node specific scratch folders and other stuff, such as copying files to the node locally etc.
+  - **[``process.sh``](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/HPCJobConfigurator/jobGenerators/jobGeneratorMPI/templates/process.sh)** The main process which is executed for each process on the HPC (by using ``mpirun`` in ``launch.sh``)
+  - **[``postProcess.sh``](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/HPCJobConfigurator/jobGenerators/jobGeneratorMPI/templates/postProcess.sh)** The post-process which does file copies and clean up stuff and runs once for each single node (by using ``mpirun`` in ``launch.sh``).
   - **[end.sh](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/jobGenerators/jobGeneratorMPI/templates/end.sh)** The overall final process which at the end send the user an email that the job has finished.
 
-All these files can be adapted to the user need!
+All these files can be adapted to the user needs.
+The procedure of [``launch.sh``](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/HPCJobConfigurator/jobGenerators/jobGeneratorMPI/templates/launch.sh) and the task of these 5 scripts is best explained by the following few [slides](https://rawgit.com/gabyx/HPCJobConfigurator/gh-pages/files/HPCJobConfigurationWorkflow.pdf):
+<center>
+<iframe src = "ViewerJS/index.html?page=172#https://rawgit.com/gabyx/HPCJobConfigurator/gh-pages/files/HPCJobConfigurationWorkflow.pdf" width="80%" height="530px" allowfullscreen webkitallowfullscreen></iframe>
+</center>
+
+
 Lets look for example at the template ``start.sh``:
 
 ```bash
@@ -59,6 +65,9 @@ The [simple](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/examp
     ├── Input1.xml
     └── Input2.txt
 ```
+
+## Examples
+### Simple Example
 The [simple](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/example/simple/) example job can be configured by
 ```
 cd examples/simple
@@ -126,23 +135,28 @@ The options under the ``Template`` section specifies the template files to be su
 
 The ``myOtherFancyTemplate2`` is a template where the string in ``{...}`` is parsed as JSON string and allows the user to specify a special template adjuster (substituter). The default one is the one given above, namely the ``DictionaryAdjuster`` in ``jobGenerators/dictionaryAdjuster.py`` which can be given a set of other ``"additionalFiles"`` (JSON files) which are parsed and added to the set of replacement strings. This means the ``${General:jobDir}/templates/input2.txt`` under the section can contain dictionary references, e.g. ``${gaga2:dic1:dic2:dic3:value}``, given in the json file ``${General:jobDir}/data/DataVisSettings.json`` and also references to variables in the ``.ini`` files.
 
-If you look at the output folder ``examples/simple/cluster/Launch_MyDataVisualization.0``, you will find all configured scripts, bash scripts to launch the MPI job and so on.
-
-
+If you look at the output folder ``examples/simple/cluster/Launch_MyDataVisualization.0``, you will find all configured scripts and files to launch the MPI job.
 
 Of course this is only a simple example. A more difficult example is provided by a an Image Correlation Task where each MPI process executes a tool pipeline consisting of some image processing and afterwards some image correlation, this job is explained in the following to give the user more insight how this tool works and how it can be extendet.
 
-## Parallel Image Coorelation Job
+### Parallel Image Coorelation Job
 to be continued
 
-
-## JobGeneratorMPI
+## Docuementation ToDo
+### JobGeneratorMPI
 
   Important stuff to be documented:
+  - Always favor absolute paths instead of relative paths! Its better for debugging and safer (considering file removal)
+
   - `${Job:localDir}` might only become a valid absolute path if fully expanded by Bash on a cluster (might contain Job specific variable such as $TMPDIR which are not clear at configuration time)
     ${Job:localDir}
-    therefore do not store this value in configuration files which are not Bash scripts! If you need localDir hand it to your executable and deal with it.
+    therefore do not store this value in configuration files which are not Bash scripts! If you need the expanded value of  ${Job:localDir} hand it to your executable and deal with it.
 
 
 ## Dependencies
-python 3, lxml, glob2, jsonpickle, demjson, AttrMap
+  - python 3
+  - lxml
+  - glob2
+  - jsonpickle
+  - demjson
+  - AttrMap
