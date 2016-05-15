@@ -52,6 +52,8 @@ exit 0
 ```
 All ``${section:option}`` strings (template strings) are replaced by the specified values in ``Launch.ini`` and especially ``JobConfig.ini``.
 
+# Examples
+## Simple Example
 The [simple](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/example/simple/) example job which has the following folder structure
 ```python
 ├── JobConfig.ini                # Job configuration .ini file
@@ -64,10 +66,7 @@ The [simple](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/examp
     ├── Input1.xml
     └── Input2.txt
 ```
-
-# Examples
-## Simple Example
-The [simple](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/example/simple/) example job can be configured by
+The simple example job can be configured by
 ```
 cd examples/simple
 export MYGLOBALSCRATCH_DIR="$(pwd)/scratch/global"
