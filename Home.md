@@ -1,4 +1,4 @@
-# Python module to generate highly configurable user-defined jobs on a high-performance cluster
+# Job Configurator for Cluster Computing
 
 If you are doing high performance computing on a linux cluster and are bored from dealing with tons of configurations files for maintaining a parallel job configuration.
 This python module has been developed during research for granular rigid body dynamics where complex and huge parallel MPI jobs needed to be configured in an uniform an reproducible way by using one single main config file for the [jobs](http://http://gabyx.github.io/GRSFramework/#videos). That included parallel tasks such as 3d rendering, general rigid body simulations, data analysis and image correlation on the HPC Euler and Brutus at ETH Zürich.
