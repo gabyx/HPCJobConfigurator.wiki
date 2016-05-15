@@ -2,9 +2,9 @@
 ## Python module to generate highly configurable user-defined jobs on a high-performance cluster
 
 If you are doing high performance computing on a linux cluster and are bored from dealing with tons of configurations files for maintaining a parallel job configuration.
-This python module has been developed during research for granular rigid body dynamics where complex and huge parallel MPI jobs needed to be configured in an uniform an reproducable way by using mainly one configuration file which acts as the main config file for the jobs [Link](http://www.zfm.ethz.ch/~nuetzig/?page=research). That included parallel tasks such as visualization, e.g rendering, general rigid body simulations, data analysis and image correlation on the HPC Euler and Brutus at ETH Zürich.
+This python module has been developed during research for granular rigid body dynamics where complex and huge parallel MPI jobs needed to be configured in an uniform an reproducible way by using one single main config file for the [jobs](http://http://gabyx.github.io/GRSFramework/#videos). That included parallel tasks such as 3d rendering, general rigid body simulations, data analysis and image correlation on the HPC Euler and Brutus at ETH Zürich.
 
-The absolut main advantage of this configurator is the ability to configure and test the job locally on your preferred workstation. The job can be fully launched locally and tested until everything is in place and works as expected and once this is the case it can be configured and submitted to the batch system on the cluster where it should complete sucessfully as well. (75% of the time :v:)
+The absolute main advantage of this configurator is the ability to configure and test the job locally on your preferred workstation. The job can be fully launched locally and tested until everything is in place and works as expected. Then, the job can be configured on a remote cluster and submitted to the batch system where it should complete successfully as well. (75% of the time :-)
 
 This module is best described with an example:
 ## General Workflow
@@ -28,7 +28,7 @@ The main job generator for HPC tasks is the ``JobGeneratorMPI`` which generates 
 All these files can be adapted to the user need!
 Lets look for example at the template ``start.sh``:
 
-```
+```bash
 #!/bin/bash
 ES="start.sh:"
 
@@ -58,7 +58,7 @@ The [simple](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/examp
 └── templates                    # two template files which are configured
     ├── Input1.xml
     └── Input2.txt
-````
+```
 The [simple](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/example/simple/) example job can be configured by
 ```
 cd examples/simple
@@ -78,8 +78,9 @@ jobName = MyDataVisualization
 mailAddress = user@mail.com
 ...
 ```
+
 **[JobConfig.ini](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/example/simple/JobConfig.ini):**
-```
+```bash
 ...
 [Job]
 globalDir            = ENV::MYGLOBALSCRATCH_DIR/${Cluster:jobName}/${Cluster:jobName}.${Job:jobIdx}
@@ -96,7 +97,14 @@ startJob                = ${General:modulePathGenerators}/jobGenerators/jobGener
 
 # other templates ......
 myOtherFancyTemplate    = ${General:jobDir}/templates/input1.xml
-myOtherFancyTemplate2   = { "inputFile" : "${General:jobDir}/templates/input2.txt" , "configurator" : { "modulePath" : "${General:modulePathConfigurator}/jobGenerators/dictionaryAdjuster.py" , "moduleName" : "dictionaryAdjuster" , "className" : "DictionaryAdjuster" }, "settings" : {"additionalFiles" : [{"path":"${General:jobDir}/data/DataVisSettings.json" , "parentName":"gaga2"}] } }
+myOtherFancyTemplate2   = { "inputFile" : "${General:jobDir}/templates/input2.txt" ,
+                            "configurator" : { "modulePath" :
+                                "${General:modulePathConfigurator}/jobGenerators/dictionaryAdjuster.py" ,
+                                "moduleName" : "dictionaryAdjuster" ,
+                                "className" : "DictionaryAdjuster"
+                            },
+                            "settings" : {"additionalFiles" : [{"path":"${General:jobDir}/data/DataVisSettings.json" , "parentName":"gaga2"}] }
+                          }
 
 [TemplatesOut]
 myOtherFancyTemplate2   = ${Job:scriptDir}/input2.txt
@@ -108,6 +116,7 @@ exeCommand = echo "Input1: " ; cat ${TemplatesOut:myOtherFancyTemplate}; echo "I
 dataType = grid
 ...
 ```
+
 As can be seen, the variables (in the form ``${section:option}``) in both ``.ini`` files are interpolated, and can be used all over the place.
 Also environment variables are possible, specified by the syntax ``ENV::Variable``.
 
@@ -130,7 +139,7 @@ to be continued
 ## JobGeneratorMPI
 
   Important stuff to be documented:
-  - ${Job:localDir} might only become a valid absolut path if fully expanded by Bash on a cluster (might contain Job specific variable such as $TMPDIR which are not clear at configuration time)
+  - `${Job:localDir}` might only become a valid absolute path if fully expanded by Bash on a cluster (might contain Job specific variable such as $TMPDIR which are not clear at configuration time)
     ${Job:localDir}
     therefore do not store this value in configuration files which are not Bash scripts! If you need localDir hand it to your executable and deal with it.
 
