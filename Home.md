@@ -138,8 +138,12 @@ If you look at the output folder ``examples/simple/cluster/Launch_MyDataVisualiz
 
 Of course this is only a simple example. A more difficult example is provided by a an Image Correlation Task where each MPI process executes a tool pipeline consisting of some image processing and afterwards some image correlation, this job is explained in the following to give the user more insight how this tool works and how it can be extendet.
 
-## Parallel Image Coorelation Job
+## Parallel Image Correlation Job
 to be continued
+
+## Rigid Body Simulation Jobs
+See the documentation of the [simple example](http://gabyx.github.io/GRSFramework/#simple-example)
+and the [simulation study](http://gabyx.github.io/GRSFramework/#chute-flow-simulation).
 
 # Stuff to Document
 
