@@ -67,7 +67,7 @@ The [simple](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/examp
     └── Input2.txt
 ```
 The simple example job can be configured by
-```
+```bash
 cd examples/simple
 export MYGLOBALSCRATCH_DIR="$(pwd)/scratch/global"
 export MYLOCALSCRATCH_DIR="$(pwd)/scratch/local"
@@ -78,7 +78,7 @@ which configures one job under ``examples/simple/cluster/Launch_MyDataVisualizat
 Lets look at some extraction of the two .ini files above:
 
 **[Launch.ini](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/example/simple/Launch.ini):**
-```
+```ini
 ...
 [Cluster]
 jobName = MyDataVisualization
@@ -87,7 +87,7 @@ mailAddress = user@mail.com
 ```
 
 **[JobConfig.ini](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/example/simple/JobConfig.ini):**
-```bash
+```ini
 ...
 [Job]
 globalDir            = ENV::MYGLOBALSCRATCH_DIR/${Cluster:jobName}/${Cluster:jobName}.${Job:jobIdx}
