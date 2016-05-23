@@ -161,7 +161,7 @@ Important stuff to be documented:
 
 # Dependencies
 See the `requirements.txt` file in the main folder:
-  - python 3
+  - python 3.3 or higher
   - lxml
   - glob2
   - jsonpickle
