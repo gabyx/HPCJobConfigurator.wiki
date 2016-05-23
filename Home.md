@@ -167,3 +167,5 @@ See the `requirements.txt` file in the main folder:
   - jsonpickle
   - demjson
   - attrdict
+  - colorama
+  - configargparse
