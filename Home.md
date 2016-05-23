@@ -68,10 +68,14 @@ The [simple](https://github.com/gabyx/HPClusterJobConfigurator/blob/master/examp
 ```
 The simple example job can be configured by
 ```bash
+source ./activate # activate the HPCJobConfigurator macros
 cd examples/simple
 export MYGLOBALSCRATCH_DIR="$(pwd)/scratch/global"
 export MYLOCALSCRATCH_DIR="$(pwd)/scratch/local"
+# full version:
 python3 ../../HPCJobConfigurator/configureJob.py -x JobConfig.ini
+# or short version:
+# configJob -x JobConfig.ini
 ```
 which configures one job under ``examples/simple/cluster/Launch_MyDataVisualization.0``.
 
@@ -156,9 +160,10 @@ Important stuff to be documented:
     therefore do not store this value in configuration files which are not Bash scripts! If you need the expanded value of  ${Job:localDir} hand it to your executable and deal with it.
 
 # Dependencies
+See the `requirements.txt` file in the main folder:
   - python 3
   - lxml
   - glob2
   - jsonpickle
   - demjson
-  - AttrMap
+  - attrdict
